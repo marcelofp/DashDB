@@ -1,0 +1,58 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>DashOPS · Centro de operações</title><meta name="description" content="Centro de operações de IA com 15 agentes no lounge e Rugal na sala de comando."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='15' fill='none' stroke='%23ab6dff' stroke-width='6'/%3E%3C/svg%3E"><link rel="stylesheet" href="./style.css?v=approval-demo-34"><link rel="stylesheet" href="./sidebar.css?v=approval-demo-29"></head><body><main id="app"><h1 class="sr-only">DashOPS · Centro de operações</h1>
+<svg class="sidebar-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="sidebar-team" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m18 0v-2a4 4 0 0 0-3-4m-3-12a4 4 0 0 1 0 8"/><circle cx="10" cy="7" r="4"/></symbol>
+  <symbol id="sidebar-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5zm-10 9 10 5 10-5m-20 4 10 5 10-5"/></symbol>
+  <symbol id="sidebar-work" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3v18l15-9z"/></symbol>
+  <symbol id="sidebar-review" viewBox="0 0 24 24"><path d="M20 7a8.5 8.5 0 0 0-15 4m15-8v5h-5M4 17a8.5 8.5 0 0 0 15-4m-15 8v-5h5"/></symbol>
+  <symbol id="sidebar-approval" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="sidebar-idle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M9 9h6v6H9z"/></symbol>
+  <symbol id="sidebar-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+  <symbol id="sidebar-mode" viewBox="0 0 24 24"><path d="M8 3h8m-7 0v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-5-9V3m-8 12h10"/></symbol>
+  <symbol id="sidebar-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h1m4 0h1m4 0h1M7 17h1m4 0h1"/></symbol>
+</svg>
+<div class="office-layout">
+<aside id="office-sidebar" class="office-team" aria-labelledby="office-team-heading">
+  <div class="sidebar-brand">
+    <i class="sidebar-logo" aria-hidden="true"></i>
+    <div><b>Dash<span>OPS</span></b><small>Centro de Operações de IA</small></div>
+  </div>
+  <section class="sidebar-panel">
+    <h2 id="office-team-heading"><svg class="sidebar-icon" aria-hidden="true"><use href="#sidebar-team"/></svg>Equipe</h2>
+    <p id="office-team-total"><strong id="office-total-number" hidden></strong><span id="office-total-label">Aguardando dados</span></p>
+    <div class="office-counts" id="office-counts">
+      <div data-status="work"><svg class="sidebar-icon" aria-hidden="true"><use href="#sidebar-work"/></svg><strong>—</strong><span>Trabalhando</span></div><div data-status="review"><svg class="sidebar-icon" aria-hidden="true"><use href="#sidebar-review"/></svg><strong>—</strong><span>Em revisão</span></div><div data-status="approval"><svg class="sidebar-icon" aria-hidden="true"><use href="#sidebar-approval"/></svg><strong>—</strong><span>Aprovação</span></div><div data-status="idle"><svg class="sidebar-icon" aria-hidden="true"><use href="#sidebar-idle"/></svg><strong>—</strong><span>Sem tarefa</span></div>
+    </div>
+    <h3><svg class="sidebar-icon" aria-hidden="true"><use href="#sidebar-layers"/></svg>Quem faz o quê</h3>
+    <ul id="office-roster"></ul>
+    <div class="sidebar-source"><svg class="sidebar-icon" aria-hidden="true"><use href="#sidebar-info"/></svg><p id="office-source-note"></p></div>
+  </section>
+  <div class="sidebar-actions">
+    <a id="mode-link-sidebar" class="sidebar-mode mode-link" href="?dashops=1&amp;mode=demo"><svg class="sidebar-icon" aria-hidden="true"><use href="#sidebar-mode"/></svg><span>Demonstração</span></a>
+    <button id="toggle-auto-sidebar" type="button" aria-pressed="false"><svg class="sidebar-icon" aria-hidden="true"><use href="#sidebar-calendar"/></svg><span>Rotina automática</span></button>
+  </div>
+  <div class="sidebar-decoration" aria-hidden="true"><i style="--bar:0.06"></i><i style="--bar:0.11"></i><i style="--bar:0.19"></i><i style="--bar:0.28"></i><i style="--bar:0.39"></i><i style="--bar:0.52"></i><i style="--bar:0.67"></i><i style="--bar:0.84"></i><i style="--bar:1"></i></div>
+</aside>
+<div class="office-main"><header class="office-header"><a class="office-brand" href="#app" aria-label="DashOPS, centro de operações"><i aria-hidden="true"></i><b>DASH<span>OPS</span></b></a><p>CENTRO DE OPERAÇÕES DE IA</p><label class="header-project">Projeto <select id="scene-project-filter" aria-label="Filtrar equipe por projeto"><option value="Todos">Todos</option></select></label><span id="header-mode">Conectando…</span><button id="show-sidebar" type="button" aria-expanded="false" aria-controls="office-sidebar" aria-label="Mostrar barra da equipe">Equipe</button><strong class="creasp">CREA-SP</strong></header>
+
+<section class="stage-shell" aria-label="Lounge interativo"><div id="stage" class="stage"><canvas id="lounge" width="1672" height="941" role="img" aria-label="Escritório completo com quinze agentes em poltronas no lounge central, Rugal na sala de comando, salas de projetos, integrações, qualidade e inovação, racks e painéis de atividades"></canvas><div id="rooms" role="group" aria-label="Salas do escritório"></div><div id="agents" role="group" aria-label="Selecionar um agente"></div><div id="loading" role="status">Preparando o lounge…</div></div></section>
+<section id="demo-approval" class="demo-approval" aria-label="Notificação de aprovação da demonstração" hidden>
+  <svg class="demo-approval-glow" aria-hidden="true" focusable="false">
+    <rect class="approval-neon-bloom" x="1" y="1" />
+    <rect class="approval-neon-tube" x="1" y="1" />
+  </svg>
+  <canvas id="demo-approval-avatar" class="demo-approval-avatar" width="256" height="256" aria-hidden="true"></canvas>
+  <div class="demo-approval-message" role="status" aria-atomic="true">
+    <p class="demo-approval-badge">
+      <svg class="approval-hourglass" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12m-12 18h12M7 3v3c0 2 1 3 5 6-4 3-5 4-5 6v3m10-18v3c0 2-1 3-5 6 4 3 5 4 5 6v3m-8-3h6"/></svg>
+      <svg class="approval-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      <strong id="demo-approval-title" tabindex="-1">Aprovação necessária</strong>
+    </p>
+    <strong id="demo-approval-agent" class="demo-approval-agent"></strong>
+    <p class="demo-approval-copy"><span id="demo-approval-context"></span> <strong id="demo-approval-task"></strong></p>
+  </div>
+  <button id="demo-approval-close" type="button" aria-label="Dispensar notificação"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <div class="demo-approval-actions">
+    <button id="demo-approval-action" type="button" aria-label="Aprovar na demonstração"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Aprovar</button>
+    <button id="demo-approval-details" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19v-4a6 6 0 0 1 6-6h10m-6-6 6 6-6 6"/></svg>Ver detalhes</button>
+  </div>
+</section></div></div><div id="live-summary" class="live-summary" role="status" hidden></div><footer class="controls"><span class="demo" id="feed-state" role="status">Conectando…</span><button id="toggle-auto" type="button" aria-pressed="false">Rotina automática</button><button id="pause" type="button" aria-label="Pausar animação">Pausar</button><button id="restart" type="button">Reiniciar</button><span class="divider"></span><span id="selection">Joe · DBA</span><button id="request" type="button">Receber demanda</button><button id="approve" type="button" hidden>Aprovar demanda</button><button id="info" type="button">Detalhes</button><button id="team" type="button" hidden>Equipe</button><a id="mode-link" class="mode-link" href="?dashops=1&amp;mode=demo">Demonstração</a><span id="activity" role="status" aria-live="polite">Agentes em suas poltronas.</span><button id="motion" type="button" aria-pressed="false">Reduzir movimento</button><button id="zoom" type="button" aria-pressed="false">Ampliar</button><button id="fullscreen" type="button">Tela cheia</button></footer><dialog id="details" aria-labelledby="detail-title"><div class="dialog-head"><div><p class="eyebrow">AGENTE</p><h2 id="detail-title"></h2></div><button id="close-details" type="button" aria-label="Fechar detalhes">Fechar</button></div><p id="detail-note" role="status" hidden></p><div class="agent-detail-layout"><canvas id="agent-portrait" width="499" height="941" role="img" aria-label="Detalhe do robô selecionado"></canvas><dl id="detail-fields"></dl></div><h3>Atividade recente</h3><ol id="detail-events"></ol></dialog><dialog id="team-dialog" aria-labelledby="team-title"><div class="dialog-head"><h2 id="team-title">Equipe OpenBot</h2><button id="close-team" type="button" aria-label="Fechar equipe">Fechar</button></div><label class="team-filter" for="project-filter">Projeto <select id="project-filter"><option value="Todos">Todos</option></select></label><p id="team-summary"></p><ul id="team-list" class="team-list"></ul></dialog><dialog id="room-details" aria-labelledby="room-title"><div class="dialog-head"><div><p class="eyebrow">ESCRITÓRIO</p><h2 id="room-title"></h2></div><button id="close-room" type="button" aria-label="Fechar sala">Fechar</button></div><p id="room-description"></p><p id="room-state" role="status"></p><ul id="room-agents" class="team-list"></ul><form id="meeting-form" hidden><fieldset><legend>Participantes da reunião</legend><div id="meeting-participants" class="meeting-participants"></div></fieldset><p id="meeting-help">Os agentes vão até a sala e retornam às poltronas ao encerrar.</p><p id="meeting-error" role="alert" hidden></p><div class="meeting-actions"><button id="start-meeting" type="submit">Iniciar reunião</button><button id="end-meeting" type="button" hidden>Encerrar reunião</button></div></form></dialog></main><script type="module" src="./entry.js?v=public-demo-1"></script></body></html>
