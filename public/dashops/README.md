@@ -24,3 +24,23 @@ Demonstração estática de um escritório de agentes. O painel reúne o estado 
 | Barra lateral e popup de aprovação | `sidebar.css`, `style.css`, `app.js` |
 
 A entrada pública fixa o modo demonstração. As tarefas, as reuniões e as aprovações são simuladas e não fazem chamadas ao OpenBot. Uma integração real em outro ambiente deve manter a autorização e a configuração privada no servidor.
+
+## Prompt para copiar apenas o DashOPS
+
+Copie o texto abaixo para seu assistente de código.
+
+```text
+Use o README do DashOPS como referência para o handoff e para a captura do painel:
+https://github.com/marcelofp/DashDB/blob/main/public/dashops/README.md
+
+Copie somente o módulo public/dashops/:
+https://github.com/marcelofp/DashDB/tree/main/public/dashops
+
+Sirva o módulo como uma aplicação web estática independente. Preserve os caminhos relativos e inclua os scripts, estilos, imagens, fontes e respectivas licenças.
+
+Mantenha a barra lateral azul, os estados dos agentes e o escritório com as salas e os telões. Demonstre três fluxos: receber uma demanda com Rugal e voltar à poltrona, ir a uma reunião e retornar, e aprovar uma pendência da Eva pelo popup no canto inferior direito com pulso de neon amarelo.
+
+Use apenas dados simulados. Deixe fora da cópia os outros painéis, coletores, serviços e configurações do DashDB. Antes de entregar, confira a ausência de credenciais, tokens, IPs e dados internos.
+
+Teste a demo em uma subpasta do servidor. Abra index.html?scenario=approval, confira o popup e verifique se Aprovar e Reiniciar funcionam. Depois, teste Receber demanda e Iniciar reunião e confirme que os robôs caminham em pé, viram na direção do percurso e voltam às poltronas. Compare o resultado com a captura do README e informe o endereço da demo.
+```
